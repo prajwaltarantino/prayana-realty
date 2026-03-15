@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Prayana Realty | Real Estate in North Bangalore</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#484a36;
+color:#f4f1ec;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+position:fixed;
+width:100%;
+background:rgba(72,74,54,0.65);
+backdrop-filter:blur(12px);
+border-bottom:1px solid rgba(255,255,255,0.1);
+z-index:1000;
+}
+
+.logo img{
+height:60px;
+}
+
+nav{
+display:flex;
+gap:30px;
+}
+
+nav a{
+text-decoration:none;
+color:#f4f1ec;
+font-weight:500;
+}
+
+.menu-toggle{
+display:none;
+font-size:28px;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+position:relative;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding-top:80px;
+}
+
+.hero video{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+}
+
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.45);
+z-index:-1;
+}
+
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:72px;
+margin-bottom:20px;
+}
+
+.hero p{
+margin-bottom:30px;
+font-size:18px;
+}
+
+/* BUTTON */
+
+.btn{
+background:#f4f1ec;
+color:#484a36;
+padding:14px 30px;
+text-decoration:none;
+font-weight:500;
+border-radius:5px;
+display:inline-block;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#d6c7a1;
+}
+
+/* SECTIONS */
+
+section{
+padding:100px 8%;
+}
+
+h2{
+font-family:'Playfair Display',serif;
+font-size:42px;
+text-align:center;
+margin-bottom:60px;
+}
+
+/* SCROLL REVEAL */
+
+.reveal{
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* SERVICES GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.card{
+background:#3f4130;
+overflow:hidden;
+border-radius:8px;
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+transition:1s;
+}
+
+.card:hover img{
+transform:scale(1.1);
+}
+
+.card-body{
+padding:20px;
+}
+
+/* WHY SECTION */
+
+.why{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:40px;
+text-align:center;
+}
+
+.why div{
+background:#3f4130;
+padding:40px 20px;
+border-radius:8px;
+transition:0.4s;
+cursor:pointer;
+}
+
+.why div:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.why div:hover h3{
+color:#d6c7a1;
+}
+
+/* ABOUT */
+
+.about{
+max-width:750px;
+margin:auto;
+text-align:center;
+line-height:1.8;
+}
+
+/* FORM */
+
+form{
+max-width:500px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+input,textarea{
+padding:12px;
+border:none;
+border-radius:5px;
+}
+
+button{
+padding:14px;
+background:#f4f1ec;
+color:#484a36;
+border:none;
+font-weight:600;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* FOOTER */
+
+.footer{
+background:#d6c7a1;
+color:#333;
+padding:60px 8%;
+}
+
+.footer-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:40px;
+}
+
+.footer-col h3{
+font-family:'Playfair Display',serif;
+margin-bottom:15px;
+}
+
+.footer-col ul{
+list-style:none;
+}
+
+.footer-col ul li{
+margin-bottom:8px;
+}
+
+.footer-col a{
+text-decoration:none;
+color:#333;
+}
+
+.footer-bottom{
+text-align:center;
+margin-top:40px;
+border-top:1px solid #aaa;
+padding-top:20px;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#25D366;
+color:white;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+text-decoration:none;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 0 0 rgba(37,211,102,0.7);}
+70%{box-shadow:0 0 0 20px rgba(37,211,102,0);}
+100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.menu-toggle{
+display:block;
+}
+
+nav{
+position:absolute;
+top:80px;
+right:0;
+background:#484a36;
+width:100%;
+flex-direction:column;
+text-align:center;
+display:none;
+padding:20px 0;
+}
+
+nav.show{
+display:flex;
+}
+
+nav a{
+padding:10px;
+display:block;
+}
+
+.hero h1{
+font-size:40px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+<img src="prayana-logo.png">
+</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<nav id="nav">
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero" id="home">
+
+<video autoplay muted loop playsinline>
+<source src="hero-video.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div>
+<h1>Prayana Realty</h1>
+<p>Premium homes and investment properties in Bangalore</p>
+<a href="#contact" class="btn">Book a Site Visit</a>
+</div>
+
+</section>
+
+<section id="services" class="reveal">
+
+<h2>Our Services</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa">
+<div class="card-body">
+<h3>Property Buying</h3>
+<p>Helping you find the perfect home or investment.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4">
+<div class="card-body">
+<h3>Property Selling</h3>
+<p>Sell your property with the right market exposure.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600585152915-d208bec867a1">
+<div class="card-body">
+<h3>Investment Consulting</h3>
+<p>Guidance for high growth real estate investments.</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section class="reveal">
+
+<h2>Why Choose Prayana Realty</h2>
+
+<div class="why">
+
+<div>
+<h3>Prime Locations</h3>
+<p>Carefully selected areas with high growth potential.</p>
+</div>
+
+<div>
+<h3>Trusted Guidance</h3>
+<p>Helping buyers make confident property decisions.</p>
+</div>
+
+<div>
+<h3>Clear Documentation</h3>
+<p>Transparent and legally verified properties.</p>
+</div>
+
+<div>
+<h3>Investment Value</h3>
+<p>Properties with strong long-term appreciation.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="about" class="reveal">
+
+<h2>About Prayana Realty</h2>
+
+<div class="about">
+
+<p>
+Prayana Realty is a Bangalore-based real estate company dedicated to helping people find the right property with transparency and trust.
+</p>
+
+<p>
+Whether you are looking for a home, a plot, or a long-term investment opportunity, our goal is to make the property journey simple and stress-free.
+</p>
+
+</div>
+
+</section>
+
+<section id="contact" class="reveal">
+
+<h2>Book a Site Visit</h2>
+
+<form>
+
+<input type="text" placeholder="Your Name" required>
+
+<input type="tel" placeholder="Phone Number" required>
+
+<textarea placeholder="Property you are interested in"></textarea>
+
+<button type="submit">Submit Enquiry</button>
+
+</form>
+
+</section>
+
+<footer class="footer">
+
+<div class="footer-container">
+
+<div class="footer-col">
+
+<h3>Prayana Realty</h3>
+
+<p>Your trusted partner in finding the perfect property.</p>
+
+<div>
+<a href="https://www.facebook.com/people/Prayana-Realty/61585277934034/#" target="_blank">Facebook</a><br>
+<a href="https://www.instagram.com/prayanarealty/" target="_blank">Instagram</a><br>
+<a href="https://www.youtube.com/@PrayanaRealty" target="_blank">YouTube</a>
+</div>
+
+</div>
+
+<div class="footer-col">
+
+<h4>Quick Links</h4>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</div>
+
+<div class="footer-col">
+
+<h4>Services</h4>
+
+<ul>
+<li>Property Buying</li>
+<li>Property Selling</li>
+<li>Investment Consulting</li>
+</ul>
+
+</div>
+
+<div class="footer-col">
+
+<h4>Contact</h4>
+
+<p>📞 +91 7892798584</p>
+<p>📍 Bangalore, Karnataka</p>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<p>© 2026 Prayana Realty. All rights reserved.</p>
+</div>
+
+</footer>
+
+<a class="whatsapp" href="https://wa.me/917892798584?text=Hi%20I%20am%20interested%20in%20your%20property">💬</a>
+
+<script>
+
+function toggleMenu(){
+document.getElementById("nav").classList.toggle("show");
+}
+
+function reveal(){
+const elements=document.querySelectorAll(".reveal");
+
+elements.forEach(el=>{
+const windowHeight=window.innerHeight;
+const elementTop=el.getBoundingClientRect().top;
+
+if(elementTop < windowHeight-100){
+el.classList.add("active");
+}
+});
+}
+
+window.addEventListener("scroll",reveal);
+
+</script>
+
+</body>
+</html>
